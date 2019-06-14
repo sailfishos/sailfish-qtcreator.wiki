@@ -22,7 +22,7 @@ This way we
 
 The following command provides a nice overview of the process.
 
-    gitk --simplify-by-decoration --remotes=sailfish ^v4.0.1 ^sdk-1608
+    gitk --simplify-by-decoration sailfish/master ^v4.0.1 ^sdk-1608
 
 The `git-lltb` tool is able to provide a transformed view of the mer-x.y branch, with the original commits between each pair of consecutive tags represented as patch files added by single commit. This allows to inspect the commits as an evolving patch set. Use either the version from your platform SDK chroot or download the latest version from https://github.com/sailfishos/sdk-setup/blob/master/sdk-setup/src/git-lltb. (In order to use `gitk` to visualize the transformed history, run the tool outside the SDK chroot.)
 
