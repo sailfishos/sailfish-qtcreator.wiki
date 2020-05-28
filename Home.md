@@ -38,7 +38,8 @@ The following command helps deciding which changes should be cherry-picked to a 
     share/qtcreator/templates/wizards/sailfishos-qtquick2app,\
     share/qtcreator/translations/sfdk_modules_tr.pro,\
     dist/gdb,\
-    src/tools/{merssh,sdktool/*mer*,sfdk},\
+    src/tools/{merssh,sdktool/*sfdk*,sfdk},\
+    src/libs/sfdk,\
     tests/manual/mer,\
     *.ts\
     }
