@@ -20,9 +20,23 @@ This way we
 1. keep our changes to upstream code as a minimal patch set `x.y..mer-x.y` and
 2. avoid conflicts resolution in a single huge merge commit
 
-The following command provides a nice overview of the process.
+The following command provides an overview of the process.
 
     gitk --simplify-by-decoration sailfish/master ^v4.0.1 ^sdk-1608
+
+Time has shown that the use of the `ours` strategy of `git-merge` for resetting is not ideal. It leads to such order of parent commits that makes the history harder to look at. It would be better done the opposite way, but the opposite `theirs` strategy was [unfortunately removed from `git-merge` earlier](https://marc.info/?l=git&m=121637513604413&w=2). We continue consistently using this not so ideal approach and use `git-replace` to correct the order of parents of the concerned commits as in this example:
+
+    git replace --graft "$commit" "$commit"^2 "$commit"^1
+
+To see the effect, the replacements must be explicitly fetched e.g. with command:
+
+    git fetch sailfish 'refs/replace/*:refs/replace/*'
+
+After that, the following command provides much cleaner overview of the process.
+
+    gitk --simplify-by-decoration sailfish/master ^qt/master
+
+(When used without fetching the replace objects, it provides an incomplete view.)
 
 The `git-lltb` tool is able to provide a transformed view of the mer-x.y branch, with the original commits between each pair of consecutive tags represented as patch files added by single commit. This allows to inspect the commits as an evolving patch set. Use either the version from your platform SDK chroot or download the latest version from https://github.com/sailfishos/sdk-setup/blob/master/sdk-setup/src/git-lltb. (In order to use `gitk` to visualize the transformed history, run the tool outside the SDK chroot.)
 
