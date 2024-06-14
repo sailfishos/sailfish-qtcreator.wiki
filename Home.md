@@ -38,10 +38,6 @@ After that, the following command provides much cleaner overview of the process.
 
 (When used without fetching the replace objects, it provides an incomplete view.)
 
-The `git-lltb` tool is able to provide a transformed view of the mer-x.y branch, with the original commits between each pair of consecutive tags represented as patch files added by single commit. This allows to inspect the commits as an evolving patch set. Use either the version from your platform SDK chroot or download the latest version from https://github.com/sailfishos/sdk-setup/blob/master/sdk-setup/src/git-lltb. (In order to use `gitk` to visualize the transformed history, run the tool outside the SDK chroot.)
-
-    git-lltb patch-view --tool gitk mer-x.y qt/master
-
 The following command helps deciding which changes should be cherry-picked to a `mer-x.y` branch - we aim to minimize the diff:
 
     git diff mer-X.Y..master -- * ':(exclude)'{\
